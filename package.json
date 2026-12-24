@@ -1,0 +1,17 @@
+{
+  "name": "google-flow-mcp",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pluggable Google Flow MCP server (zero-idle Cloud Chrome CDP adapter today, ready for official Flow API/CLI tomorrow) with OAuth 2.1, credits monitoring, and full-lifecycle autonomous cleanup.",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check src/config.mjs && node --check src/oauth.mjs && node --check src/lifecycle.mjs && node --check src/backends/base.mjs && node --check src/backends/playwright-cloud-browser.mjs && node --check src/backends/official-api.mjs && node --check src/server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "playwright-core": "^1.56.1"
+  }
+}

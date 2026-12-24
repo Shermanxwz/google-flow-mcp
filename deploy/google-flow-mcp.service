@@ -1,0 +1,29 @@
+[Unit]
+Description=Google Flow Pluggable MCP Server (Zero-Idle Cloud Chrome CDP + Autonomous Lifecycle Cleanup)
+After=network-online.target cloud-browser-gateway.service
+Wants=network-online.target cloud-browser-gateway.service
+
+[Service]
+Type=simple
+User=google-flow-mcp
+StateDirectory=google-flow-mcp
+UMask=0077
+NoNewPrivileges=true
+WorkingDirectory=/opt/google-flow-mcp
+Environment=NODE_ENV=production
+Environment=FLOW_BACKEND=playwright-cdp
+Environment=FLOW_HOST=127.0.0.1
+Environment=FLOW_PORT=18940
+Environment=FLOW_WORKSPACE_DIR=/var/lib/google-flow-mcp/workspace
+Environment=FLOW_WORKSPACE_TTL_DAYS=14
+Environment=FLOW_STATE_DIR=/var/lib/google-flow-mcp
+EnvironmentFile=-/etc/google-flow-mcp/browser.env
+Environment=FLOW_CLOUD_BROWSER_URL=https://browser.example.com
+Environment=FLOW_PINNED_URL=https://flow.google.com/
+ExecStart=/usr/bin/node /opt/google-flow-mcp/src/server.mjs
+Restart=always
+RestartSec=3
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target
